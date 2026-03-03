@@ -1,0 +1,65 @@
+{
+  "name": "minepanel",
+  "version": "2.0.0",
+  "description": "MinePanel - Gestionnaire de serveurs Minecraft",
+  "author": "Ocer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.minepanel.app",
+    "productName": "MinePanel",
+    "icon": "build/icon.ico",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "MinePanel"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MinePanel",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+  "publish": {
+  "provider": "github",
+  "owner": "0cerOff",
+  "repo": "Minepanel"
+  },
+  "dependencies": {
+    "archiver": "^6.0.1",
+    "electron-updater": "^6.8.3",
+    "node-schedule": "^2.1.1",
+    "prismarine-nbt": "^2.8.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://mc-heads.net data:; connect-src 'self' https:;">
+  <title>MinePanel</title>
+  <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="player_modal.css">
+</head>
+<body>
+
+<!-- TITLEBAR -->
+<div class="titlebar">
+  <div class="tb-logo">
+    <div class="tb-logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    </div>
+    <span><b>Mine</b>Panel</span>
+  </div>
+  <div class="tb-drag"></div>
+  <div class="tb-btns">
+    <button class="tb-btn" id="tbMin">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="tb-btn" id="tbMax">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+    </button>
+    <button class="tb-btn x" id="tbClose">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="app-content">
+
+  <!-- ===== HOME : Server Cards ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div>
+        <h1 class="home-title">Mes serveurs</h1>
+        <p class="home-subtitle">Gerez vos serveurs Minecraft en un clic</p>
+      </div>
+      <button class="btn btn-primary" id="btnNewServer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouveau serveur
+      </button>
+    </div>
+
+    <!-- Empty state -->
+    <div class="home-empty" id="homeEmpty">
+      <div class="empty-visual">
+        <div class="empty-cube">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+      </div>
+      <h2>Aucun serveur</h2>
+      <p>Creez votre premier serveur Minecraft pour commencer</p>
+      <button class="btn btn-primary btn-lg" id="btnEmptyCreate">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Creer un serveur
+      </button>
+    </div>
+
+    <!-- Server Cards Grid -->
+    <div class="server-grid" id="serverGrid"></div>
+  </div>
+
+  <!-- ===== CREATE SERVER ===== -->
+  <div id="screen-create" class="screen">
+    <div class="screen-topbar">
+      <button class="btn btn-ghost btn-icon" id="btnBackCreate">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <h2>Nouveau serveur</h2>
+    </div>
+    <div class="create-scroll">
+      <div class="create-form">
+
+        <!-- Loader -->
+        <div class="form-section">
+          <label class="form-label">Type de serveur</label>
+          <div class="loader-grid">
+            <div class="loader-card selected" data-loader="paper">
+              <div class="lc-badge paper">Recommande</div>
+              <div class="lc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="lc-name">Paper</div>
+              <div class="lc-desc">Plugins Bukkit/Spigot</div>
+            </div>
+            <div class="loader-card" data-loader="vanilla">
+              <div class="lc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div class="lc-name">Vanilla</div>
+              <div class="lc-desc">Serveur officiel Mojang</div>
+            </div>
+            <div class="loader-card" data-loader="spigot">
+              <div class="lc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="lc-name">Spigot</div>
+              <div class="lc-desc">Via BuildTools</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Version -->
+        <div class="form-section">
+          <label class="form-label">Version</label>
+          <select class="input" id="newVersion"><option>Chargement...</option></select>
+        </div>
+
+        <!-- Row: Name + Port -->
+        <div class="form-row">
+          <div class="form-section">
+            <label class="form-label">Nom du serveur</label>
+            <input type="text" class="input" id="newName" placeholder="Mon Serveur SMP" />
+          </div>
+          <div class="form-section" style="max-width:140px">
+            <label class="form-label">Port</label>
+            <input type="number" class="input" id="newPort" value="25565" min="1024" max="65535" />
+          </div>
+        </div>
+
+        <!-- Row: RAM -->
+        <div class="form-row">
+          <div class="form-section">
+            <label class="form-label">RAM min (MB)</label>
+            <input type="number" class="input" id="newMinRam" value="512" />
+          </div>
+          <div class="form-section">
+            <label class="form-label">RAM max (MB)</label>
+            <input type="number" class="input" id="newMaxRam" value="2048" />
+          </div>
+        </div>
+
+        <!-- Dir -->
+        <div class="form-section">
+          <label class="form-label">Dossier d'installation</label>
+          <div class="input-row">
+            <input type="text" class="input" id="newDir" placeholder="C:\Minecraft\servers" />
+            <button class="btn btn-ghost" id="btnBrowseDir">Parcourir</button>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-box" id="createProgress">
+          <div class="prog-info">
+            <span class="prog-msg" id="progMsg">Initialisation...</span>
+            <span class="prog-pct" id="progPct">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn btn-primary btn-lg btn-full" id="btnDoCreate">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Creer le serveur
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVER DASHBOARD ===== -->
+  <div id="screen-dash" class="screen">
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <button class="btn btn-ghost btn-icon" id="btnBackDash">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="dash-status-dot" id="dashDot"></div>
+        <h2 id="dashName">Serveur</h2>
+        <span class="chip" id="dashLoaderChip">paper</span>
+        <span class="chip chip-ver" id="dashVerChip">1.21.4</span>
+      </div>
+      <div class="dash-header-right">
+        <button class="btn btn-success" id="dashStart">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Demarrer
+        </button>
+        <button class="btn btn-ghost" id="dashRestart" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Redemarrer
+        </button>
+        <button class="btn btn-danger" id="dashStop" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          Arreter
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="console">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        Console
+      </button>
+      <button class="tab" data-tab="files">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Fichiers
+      </button>
+      <button class="tab" data-tab="players">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Joueurs
+      </button>
+      <button class="tab" data-tab="backups">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Backups
+      </button>
+       <button class="tab" data-tab="logs">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Logs
+      </button>
+      <button class="tab" data-tab="chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Chat
+      </button>
+      <button class="tab" data-tab="settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Parametres
+      </button>
+    </div>
+
+    <!-- Tab Panes -->
+    <div class="tab-body">
+      <!-- CONSOLE -->
+      <div class="pane active" id="pane-console">
+        <div class="console-wrap">
+          <div class="console-output" id="consoleOut"></div>
+          <div class="console-bar">
+            <span class="con-caret">&#8250;</span>
+            <input type="text" class="con-input" id="consoleIn" placeholder="Tapez une commande..." />
+            <button class="btn btn-primary btn-sm" id="btnSendCmd">Envoyer</button>
+            <button class="btn btn-ghost btn-sm" id="btnClearCon">Vider</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILES -->
+      <div class="pane" id="pane-files">
+        <div class="files-layout">
+          <div class="file-tree">
+            <div class="file-toolbar">
+              <button class="btn btn-ghost btn-sm btn-icon" id="btnFileBack" title="Dossier parent">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              </button>
+              <span class="file-path" id="fileBreadcrumb">--</span>
+              <button class="btn btn-ghost btn-sm" id="btnNewFolder" title="Nouveau dossier">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                Nouveau dossier
+              </button>
+              <button class="btn btn-primary btn-sm" id="btnUploadFile" title="Uploader">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                Upload
+              </button>
+              <input type="file" id="fileUploadInput" multiple style="display:none" />
+              <button class="btn btn-ghost btn-sm" id="btnOpenExp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Ouvrir
+              </button>
+            </div>
+            <div class="file-list" id="fileList"></div>
+          </div>
+          <div class="editor-panel" id="editorPanel" style="display:none">
+            <div class="editor-bar">
+              <span class="editor-filename" id="editorFname">file.txt</span>
+              <div class="editor-actions">
+                <button class="btn btn-success btn-sm" id="btnSaveFile">Sauvegarder</button>
+                <button class="btn btn-ghost btn-sm btn-icon" id="btnCloseEditor">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <textarea class="editor-area" id="editorArea"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYERS -->
+      <div class="pane" id="pane-players">
+        <div class="pane-scroll">
+          <div class="pane-toolbar">
+            <h3>Joueurs connus</h3>
+            <button class="btn btn-ghost btn-sm" id="btnRefreshPlayers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualiser
+            </button>
+          </div>
+          <div class="player-grid" id="playerGrid"></div>
+        </div>
+      </div>
+
+      <!-- BACKUPS -->
+      <div class="pane" id="pane-backups">
+        <div class="pane-scroll">
+          <div class="pane-toolbar">
+            <button class="btn btn-primary" id="btnDoBackup">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Creer un backup
+            </button>
+            <div class="schedule-row">
+              <select class="input input-sm" id="backupSchedule">
+                <option value="">Auto desactive</option>
+                <option value="0 */6 * * *">Toutes les 6h</option>
+                <option value="0 0 * * *">Quotidien</option>
+                <option value="0 0 * * 0">Hebdomadaire</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" id="btnSchedule">Planifier</button>
+            </div>
+          </div>
+          <div class="backup-progress" id="backupProg">
+            <div class="bp-info"><span>Backup en cours...</span><span id="bpPct">0%</span></div>
+            <div class="prog-track"><div class="prog-fill" id="bpFill"></div></div>
+          </div>
+          <div class="backup-list" id="backupList"></div>
+        </div>
+      </div>
+
+      <!-- LOGS & CRASHES -->
+      <div class="pane" id="pane-logs">
+        <div class="logs-layout">
+          <div class="log-sidebar">
+            <div class="log-sidebar-header">
+              <span style="font-size:12px;font-weight:700;color:var(--text2)">Fichiers</span>
+              <button class="btn btn-ghost btn-sm btn-icon" id="btnRefreshLogs" title="Actualiser">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+            </div>
+            <div class="log-file-list" id="logFileList">
+              <div class="empty-msg">Chargez un serveur</div>
+            </div>
+          </div>
+          <div class="log-viewer-wrap">
+            <div class="log-viewer-bar">
+              <span class="log-viewer-title" id="logViewerTitle">—</span>
+              <button class="btn btn-ghost btn-sm" id="btnDownloadLog">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Télécharger
+              </button>
+            </div>
+            <div class="log-viewer" id="logViewer">Sélectionnez un fichier.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div class="pane" id="pane-chat">
+        <div class="chat-layout">
+          <div class="chat-messages" id="chatOut"></div>
+          <div class="chat-bar">
+            <input type="text" class="con-input" id="chatInput" placeholder="Écrire un message (envoyé via /say)..." style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r3);padding:8px 12px;font-family:inherit;font-size:13px" />
+            <button class="btn btn-primary btn-sm" id="btnSendChat">Envoyer</button>
+            <button class="btn btn-ghost btn-sm" id="btnClearChat">Vider</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="pane" id="pane-settings">
+        <div class="pane-scroll">
+          <div class="settings-card">
+            <h3 class="settings-title">Configuration</h3>
+            <div class="settings-grid">
+              <div class="form-section">
+                <label class="form-label">Nom</label>
+                <input type="text" class="input" id="setName" />
+              </div>
+              <div class="form-section">
+                <label class="form-label">Port</label>
+                <input type="number" class="input" id="setPort" />
+              </div>
+              <div class="form-section">
+                <label class="form-label">RAM min (MB)</label>
+                <input type="number" class="input" id="setMinRam" />
+              </div>
+              <div class="form-section">
+                <label class="form-label">RAM max (MB)</label>
+                <input type="number" class="input" id="setMaxRam" />
+              </div>
+              <div class="form-section full">
+                <label class="form-label">Dossier backups</label>
+                <div class="input-row">
+                  <input type="text" class="input" id="setBackupDir" />
+                  <button class="btn btn-ghost btn-sm" id="btnBrowseBackup">Parcourir</button>
+                </div>
+              </div>
+            </div>
+            <div class="settings-actions">
+              <button class="btn btn-success" id="btnSaveSettings">Sauvegarder</button>
+              <button class="btn btn-danger-ghost" id="btnDeleteServer">Supprimer ce serveur</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PLAYER DETAIL MODAL — paste before closing </body> tag in index.html -->
+<div class="player-modal-overlay" id="playerModalOverlay">
+  <div class="player-modal" id="playerModal">
+    <!-- Header -->
+    <div class="pm-header">
+      <div class="pm-avatar-wrap">
+        <img id="pmAvatar" src="" alt="" crossorigin="anonymous" />
+        <div class="pm-avatar-glow"></div>
+      </div>
+      <div class="pm-header-info">
+        <h2 id="pmName">Steve</h2>
+        <div class="pm-header-meta">
+          <span class="pm-badge" id="pmGameMode">Survie</span>
+          <span class="pm-badge pm-badge-dim" id="pmDimension">Overworld</span>
+          <span class="pm-pos" id="pmPosition"></span>
+        </div>
+      </div>
+      <button class="pm-close" id="pmClose">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Stats bars row -->
+    <div class="pm-stats-row">
+      <!-- Health -->
+      <div class="pm-stat-card">
+        <div class="pm-stat-label">
+          <span class="pm-stat-icon pm-health-icon">❤</span>
+          Vie
+        </div>
+        <div class="pm-hearts" id="pmHearts"></div>
+        <div class="pm-stat-val"><span id="pmHealthVal">20</span> / <span id="pmHealthMax">20</span></div>
+      </div>
+      <!-- Food -->
+      <div class="pm-stat-card">
+        <div class="pm-stat-label">
+          <span class="pm-stat-icon pm-food-icon">🍖</span>
+          Nourriture
+        </div>
+        <div class="pm-drumsticks" id="pmDrumsticks"></div>
+        <div class="pm-stat-val"><span id="pmFoodVal">20</span>/20 <span class="pm-saturation" id="pmSaturation"></span></div>
+      </div>
+      <!-- XP -->
+      <div class="pm-stat-card">
+        <div class="pm-stat-label">
+          <span class="pm-stat-icon pm-xp-icon">✦</span>
+          Expérience
+        </div>
+        <div class="pm-xp-track">
+          <div class="pm-xp-fill" id="pmXpFill"></div>
+        </div>
+        <div class="pm-stat-val">Niveau <span id="pmXpLevel">0</span> — <span id="pmXpPct">0</span>%</div>
+      </div>
+    </div>
+
+    <!-- Stats counters -->
+    <div class="pm-counters" id="pmCounters" style="display:none">
+      <div class="pm-counter"><span id="cntDeaths">0</span><small>Morts</small></div>
+      <div class="pm-counter"><span id="cntKills">0</span><small>Joueurs tués</small></div>
+      <div class="pm-counter"><span id="cntMobs">0</span><small>Mobs tués</small></div>
+      <div class="pm-counter"><span id="cntTime">0h</span><small>Temps joué</small></div>
+      <div class="pm-counter"><span id="cntJumps">0</span><small>Sauts</small></div>
+      <div class="pm-counter"><span id="cntDist">0m</span><small>Distance parcourue</small></div>
+    </div>
+
+    <!-- Inventory tabs -->
+    <div class="pm-inv-tabs">
+      <button class="pm-inv-tab active" data-inv="inventory">Inventaire</button>
+      <button class="pm-inv-tab" data-inv="ender">Coffre de l'Ender</button>
+      <button class="pm-inv-tab" data-inv="armor">Armure & Offhand</button>
+    </div>
+
+    <!-- Inventory grid -->
+    <div class="pm-inv-wrap">
+      <!-- Hotbar label -->
+      <div class="pm-inv-section" id="invSectionInventory">
+        <div class="pm-inv-label">Barre d'accès rapide (0–8)</div>
+        <div class="pm-inv-grid pm-hotbar" id="pmHotbar"></div>
+        <div class="pm-inv-label" style="margin-top:12px">Inventaire principal (9–35)</div>
+        <div class="pm-inv-grid" id="pmMainInv"></div>
+      </div>
+
+      <!-- Ender chest grid -->
+      <div class="pm-inv-section" id="invSectionEnder" style="display:none">
+        <div class="pm-inv-label">Coffre de l'Ender (27 slots)</div>
+        <div class="pm-inv-grid" id="pmEnderInv"></div>
+      </div>
+
+      <!-- Armor slots -->
+      <div class="pm-inv-section" id="invSectionArmor" style="display:none">
+        <div class="pm-inv-label">Armure</div>
+        <div class="pm-armor-grid" id="pmArmorSlots"></div>
+        <div class="pm-inv-label" style="margin-top:12px">Offhand</div>
+        <div class="pm-armor-grid" id="pmOffhand"></div>
+      </div>
+
+      <!-- Loading / error state -->
+      <div class="pm-inv-loading" id="pmInvLoading">
+        <div class="pm-spinner"></div>
+        <span>Chargement des données...</span>
+      </div>
+      <div class="pm-inv-error" id="pmInvError" style="display:none">
+        <span>⚠ Impossible de lire les données NBT.</span>
+        <small id="pmErrMsg">Le serveur doit être arrêté pour lire les fichiers .dat, ou prismarine-nbt n'est pas installé.</small>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
